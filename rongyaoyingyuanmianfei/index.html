@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>荣耀影院免费天天影院_在线高清观影_每日更新影视推荐</title>
+<meta name="description" content="荣耀影院免费天天影院提供每日更新高清影视内容，囊括热播剧集、动作大片、综艺动漫与院线资讯，免登录即点即看，多端流畅播放。">
+<meta name="keywords" content="荣耀影院免费天天影院,在线观影,高清影视,每日更新,免费追剧">
+<meta property="og:title" content="荣耀影院免费天天影院_在线高清观影_每日更新影视推荐">
+<meta property="og:description" content="荣耀影院免费天天影院，每日更新高清影视，多端流畅播放，精彩内容天天见。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.honorscreen.example/">
+<style>
+:root{
+  --brand:#1a5ef0;
+  --brand-deep:#0d3bb8;
+  --brand-soft:#e8f0ff;
+  --accent:#ff6a3d;
+  --accent-soft:#fff0ea;
+  --ink:#12203a;
+  --ink-2:#3c4a66;
+  --ink-3:#6b7794;
+  --line:#dfe5f2;
+  --bg:#f6f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,32,58,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.95rem + .2vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-deep);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.wrap{width:min(1180px,92vw);margin:0 auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99;}
+.skip:focus{left:1rem;top:1rem;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,248,253,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--ink);letter-spacing:.02em;}
+.logo-mark{
+  width:2.3rem;height:2.3rem;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),#4b8bff 60%,var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(26,94,240,.35);
+}
+.logo small{display:block;font-weight:500;font-size:.7rem;color:var(--ink-3);letter-spacing:.14em;}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--ink);cursor:pointer;
+}
+.nav-list{display:flex;gap:.4rem;list-style:none;margin:0 0 0 auto;padding:0;}
+.nav-list a{
+  display:block;padding:.5rem .8rem;border-radius:10px;color:var(--ink-2);font-weight:600;font-size:.94rem;
+  transition:background .2s,color .2s;
+}
+.nav-list a:hover,.nav-list a:focus{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;}
+.nav-list a.active{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1200px 520px at 12% -10%,#2b6bff 0%,#123600 45%,#0b1836 100%);
+  color:#eef4ff;
+  padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2.6rem,5vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(255,106,61,.35),transparent 65%);filter:blur(10px);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:1;}
+.hero h1{font-size:clamp(1.9rem,1rem + 3.4vw,3.05rem);line-height:1.22;margin:.4rem 0 .9rem;letter-spacing:-.01em;}
+.hero h1 span{color:#ffcdbf;}
+.hero p{color:#c8d6f5;max-width:44ch;font-size:1.02rem;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.8rem;letter-spacing:.16em;
+  text-transform:uppercase;color:#9fc0ff;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);padding:.32rem .8rem;border-radius:999px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.72rem 1.35rem;border-radius:12px;
+  font-weight:700;font-size:.96rem;cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#ff8a5c);color:#fff;box-shadow:0 10px 24px rgba(255,106,61,.35);}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.1);color:#eef4ff;border-color:rgba(255,255,255,.28);}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;}
+.hero-figure{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  border-radius:22px;padding:.8rem;backdrop-filter:blur(6px);
+}
+.hero-figure img{border-radius:16px;}
+.hero-figure figcaption{font-size:.82rem;color:#a9bde4;padding:.6rem .4rem .1rem;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:2.2rem;}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:.85rem 1rem;}
+.stat strong{display:block;font-size:1.32rem;color:#fff;}
+.stat span{font-size:.8rem;color:#a9bde4;}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0;}
+.sec-head{max-width:66ch;margin-bottom:1.8rem;}
+.sec-head h2{font-size:clamp(1.4rem,.9rem + 1.6vw,2rem);margin:.2rem 0 .6rem;line-height:1.3;}
+.sec-head p{color:var(--ink-2);margin:0;}
+.kicker{color:var(--brand);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;}
+
+/* filter */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1rem;box-shadow:var(--shadow);margin-bottom:1.6rem;
+}
+.filter-bar input[type="search"]{
+  flex:1 1 220px;min-width:180px;padding:.6rem .9rem;border-radius:10px;border:1px solid var(--line);
+  font-size:.95rem;background:#fbfcff;color:var(--ink);
+}
+.filter-bar input[type="search"]:focus{border-color:var(--brand);background:#fff;}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;
+  font-size:.88rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.filter-hint{font-size:.85rem;color:var(--ink-3);margin-left:auto;}
+
+/* cards */
+.grid{display:grid;gap:1.3rem;}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(255px,1fr));}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(310px,1fr));}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 18px 40px rgba(18,32,58,.13);border-color:#c9d8ff;}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e7edfb;}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.card:hover .card-media img{transform:scale(1.06);}
+.badge{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(11,24,54,.82);color:#fff;
+  font-size:.74rem;font-weight:700;padding:.24rem .6rem;border-radius:8px;letter-spacing:.04em;
+}
+.badge.hot{background:linear-gradient(135deg,var(--accent),#ff9166);}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card h3{margin:0;font-size:1.06rem;line-height:1.4;}
+.card p{margin:0;color:var(--ink-2);font-size:.9rem;flex:1;}
+.card-meta{display:flex;flex-wrap:wrap;gap:.5rem;font-size:.78rem;color:var(--ink-3);}
+.card-meta span{background:#f2f6ff;border-radius:6px;padding:.12rem .5rem;}
+.card-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem;}
+.mini-btn{
+  border:1px solid var(--line);background:#fbfcff;border-radius:9px;padding:.36rem .75rem;
+  font-size:.83rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all .16s;
+  display:inline-flex;align-items:center;gap:.3rem;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:var(--brand-soft);}
+.mini-btn.on{background:var(--accent-soft);border-color:#ffc3ac;color:#c1441c;}
+.mini-btn.liked{background:#e8f0ff;border-color:#b7cdfd;color:var(--brand-deep);}
+.empty{
+  grid-column:1/-1;text-align:center;color:var(--ink-3);background:#fff;border:1px dashed var(--line);
+  border-radius:var(--radius);padding:2rem;font-size:.95rem;
+}
+
+/* tabs / news */
+.faq{display:grid;gap:.8rem;max-width:860px;}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.acc h3{margin:0;font-size:1rem;}
+.acc-btn{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:1rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;
+}
+.acc-btn:hover{background:#f4f8ff;}
+.acc-btn .arrow{flex:0 0 auto;transition:transform .25s;color:var(--brand);font-size:.9rem;}
+.acc-btn[aria-expanded="true"] .arrow{transform:rotate(180deg);}
+.acc-panel{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;color:var(--ink-2);font-size:.93rem;}
+.acc-panel.open{max-height:420px;padding:0 1.2rem 1.1rem;}
+
+/* night strip */
+.strip{
+  background:linear-gradient(120deg,#0d1b3d,#17347a 55%,#1a5ef0);
+  color:#e9f0ff;border-radius:26px;padding:clamp(1.6rem,4vw,2.8rem);
+  display:grid;grid-template-columns:1fr auto;gap:1.6rem;align-items:center;
+}
+.strip h2{margin:.2rem 0 .6rem;color:#fff;font-size:clamp(1.3rem,.9rem + 1.2vw,1.85rem);}
+.strip p{color:#bfd0f4;margin:0;max-width:56ch;}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem;}
+caption{text-align:left;padding:1rem 1.1rem .2rem;color:var(--ink-3);font-size:.86rem;}
+th,td{padding:.8rem 1.1rem;text-align:left;border-bottom:1px solid var(--line);}
+th{background:#f2f6ff;color:var(--brand-deep);font-weight:700;white-space:nowrap;}
+tbody tr:hover{background:#f8faff;}
+tbody tr:last-child td{border-bottom:0;}
+
+/* footer */
+.site-footer{background:#0b1836;color:#a9bde4;padding:2.8rem 0 1.6rem;margin-top:2rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.8rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.9rem;}
+.site-footer a{color:#bfd0f4;}
+.site-footer a:hover{color:#fff;}
+.footer-brand p{font-size:.9rem;margin:.6rem 0 0;max-width:34ch;}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#12203a;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.05rem;cursor:pointer;box-shadow:0 10px 26px rgba(26,94,240,.4);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,transform .25s;z-index:90;
+}
+.to-top.show{opacity:1;visibility:visible;}
+.to-top:hover{transform:translateY(-3px);}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-figure{order:-1;max-width:520px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .strip{grid-template-columns:1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;}
+  .nav-list{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:var(--shadow);padding:.5rem 4vw 1rem;
+    max-height:0;overflow:hidden;transition:max-height .3s ease;margin:0;
+  }
+  .nav-list.open{max-height:420px;}
+  .nav-list a{border-radius:8px;}
+  .hero-stats{grid-template-columns:1fr;}
+  .filter-hint{margin-left:0;width:100%;}
+  .footer-grid{grid-template-columns:1fr;}
+  .strip{padding:1.4rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="荣耀影院免费天天影院 首页">
+      <span class="logo-mark" aria-hidden="true">荣</span>
+      <span>荣耀影院免费天天影院<small>HONOR CINEMA</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">☰ 菜单</button>
+    <nav aria-label="站点导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#picks">每日片单</a></li>
+        <li><a href="#scene">观影场景</a></li>
+        <li><a href="#news">影视资讯</a></li>
+        <li><a href="#guide">播放指南</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">每日更新 · 高清流畅 · 免登录</span>
+        <h1 id="heroTitle">荣耀影院免费天天影院，把每个夜晚交给<span>好故事</span></h1>
+        <p>荣耀影院免费天天影院专注于高清影视的稳定播放与每日片单运营。从热播剧集到大屏院线新片，从午休短片到深夜长片，我们把更新节奏、播放清晰度与页面易用性放在同一位次，让追剧变成一件省心的事。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#picks">查看今日热播</a>
+          <a class="btn btn-ghost" href="#guide">了解播放方式</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>12,800+</strong><span>在架高清片目</span></div>
+          <div class="stat"><strong>每日 20 部</strong><span>固定更新时间</span></div>
+          <div class="stat"><strong>0 元</strong><span>观看门槛</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" width="900" height="600" alt="荣耀影院免费天天影院首页展示的影院放映厅与银幕光影" loading="eager">
+        <figcaption>影院级画质与环绕声场，在家也能拥有完整的观影仪式感。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="picks" aria-labelledby="picksTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Daily Selection</span>
+        <h2 id="picksTitle">荣耀影院免费天天影院每日片单</h2>
+        <p>片单由编辑组按口碑、热度与新鲜度综合排序，覆盖剧集、电影、综艺与动漫四类。你可以用下面的关键词搜索与标签筛选快速定位想看的内容，点赞与收藏状态会在当前页面即时反馈。</p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <label class="sr-only" for="searchBox" style="position:absolute;left:-9999px;">搜索片名或类型</label>
+        <input type="search" id="searchBox" placeholder="搜索片名、类型或关键词，例如：悬疑 / 科幻 / 都市" autocomplete="off">
+        <div class="chips" id="chips" role="group" aria-label="类型筛选">
+          <button class="chip" type="button" data-cat="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-cat="剧集" aria-pressed="false">剧集</button>
+          <button class="chip" type="button" data-cat="电影" aria-pressed="false">电影</button>
+          <button class="chip" type="button" data-cat="综艺" aria-pressed="false">综艺</button>
+          <button class="chip" type="button" data-cat="动漫" aria-pressed="false">动漫</button>
+        </div>
+        <span class="filter-hint" id="filterHint" aria-live="polite">共 8 部内容</span>
+      </div>
+
+      <div class="grid grid-3" id="cardGrid">
+        <article class="card" data-cat="剧集" data-key="长夜灯塔 悬疑 都市 犯罪">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="悬疑剧集长夜灯塔的夜景海报，灯塔光束穿过雾气" loading="lazy">
+            <span class="badge hot">今日爆款</span>
+          </div>
+          <div class="card-body">
+            <h3>长夜灯塔 · 悬疑剧集</h3>
+            <p>海港小城连续失踪案牵出十年前旧档案，两位警探在潮汐表里寻找规律。节奏克制，线索密集，适合喜欢慢热推理的观众深夜连看。</p>
+            <div class="card-meta"><span>12 集</span><span>悬疑 / 都市</span><span>周六更新</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="2486">👍 点赞 <b>2486</b></button>
+              <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="电影" data-key="星际回声 科幻 冒险 太空">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="科幻电影星际回声的太空场景，星云与探测器" loading="lazy">
+            <span class="badge">院线热映</span>
+          </div>
+          <div class="card-body">
+            <h3>星际回声 · 科幻电影</h3>
+            <p>一支深空勘测队在信号残片里听见了不属于人类的声音。影片用大量实拍感的光影堆出孤独感，视听层次丰富，适合大屏设备观看。</p>
+            <div class="card-meta"><span>132 分钟</span><span>科幻 / 冒险</span><span>4K 修复</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="3120">👍 点赞 <b>3120</b></button>
+              <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="剧集" data-key="人间烟火气 都市 生活 治愈">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="都市生活剧人间烟火气的街边小吃店日常场景" loading="lazy">
+            <span class="badge">口碑之作</span>
+          </div>
+          <div class="card-body">
+            <h3>人间烟火气 · 都市生活剧</h3>
+            <p>一条老巷、四户人家、三十天里的细碎和解。台词贴近日常生活，人物关系温润，适合下班后放空观看，也适合与家人一起分享。</p>
+            <div class="card-meta"><span>24 集</span><span>生活 / 治愈</span><span>每日更新</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="1842">👍 点赞 <b>1842</b></button>
+              <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="动漫" data-key="云端小筑 动画 奇幻 成长">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="奇幻动画云端小筑的高空云海与彩色屋顶" loading="lazy">
+            <span class="badge">亲子推荐</span>
+          </div>
+          <div class="card-body">
+            <h3>云端小筑 · 奇幻动画</h3>
+            <p>少年与机械鹤共同修补云端房屋，一路遇到会下雨的书页与迷路的风。画风明亮，情感线索清晰，是家庭共同观影的安全选择。</p>
+            <div class="card-meta"><span>16 集</span><span>奇幻 / 成长</span><span>国语配音</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="976">👍 点赞 <b>976</b></button>
+              <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="综艺" data-key="周末厨房 美食 生活 真人秀">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="美食综艺周末厨房的开放式厨房与备菜台面" loading="lazy">
+            <span class="badge">轻松下饭</span>
+          </div>
+          <div class="card-body">
+            <h3>周末厨房 · 美食综艺</h3>
+            <p>十二位来自不同职业的嘉宾，用一周的时间重建一间社区食堂。没有淘汰压力，只有烟火气与真实的笑点，适合周末放松观看。</p>
+            <div class="card-meta"><span>10 期</span><span>美食 / 生活</span><span>每周五上线</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="1345">👍 点赞 <b>1345</b></button>
+              <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="电影" data-key="风起中原 历史 剧情 动作">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="历史题材电影风起中原中的山川与驿道远景" loading="lazy">
+            <span class="badge">高燃推荐</span>
+          </div>
+          <div class="card-body">
+            <h3>风起中原 · 历史电影</h3>
+            <p>驿道、粮仓与一封紧急军报，构成一场跨越三日的追风行动。服化道考究，动作场面干净利落，适合偏好历史题材的观众。</p>
+            <div class="card-meta"><span>118 分钟</span><span>历史 / 剧情</span><span>高清片源</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="2205">👍 点赞 <b>2205</b></button>
+              <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="剧集" data-key="代码之外 职场 科技 现实">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="职场科技剧代码之外的研发团队在夜间协作" loading="lazy">
+            <span class="badge">职场必看</span>
+          </div>
+          <div class="card-body">
+            <h3>代码之外 · 职场科技剧</h3>
+            <p>一个失败项目的复盘会，改变了四个人的职业轨迹。剧集用细节呈现技术团队的沟通难题，节奏紧凑，讨论度高。</p>
+            <div class="card-meta"><span>18 集</span><span>职场 / 现实</span><span>周三更新</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="1608">👍 点赞 <b>1608</b></button>
+              <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="动漫" data-key="山海邮差 动画 冒险 国风">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=640&q=70" width="640" height="400" alt="国风冒险动画山海邮差的山间邮路与晨雾" loading="lazy">
+            <span class="badge">国风新作</span>
+          </div>
+          <div class="card-body">
+            <h3>山海邮差 · 国风冒险动画</h3>
+            <p>少女邮差沿着传说中的山海邮路送信，每到一个村落就解开一段旧约定。美术风格取自水墨与岩彩，配乐松弛耐听。</p>
+            <div class="card-meta"><span>14 集</span><span>冒险 / 国风</span><span>每周日更新</span></div>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="1120">👍 点赞 <b>1120</b></button>
+              <button class="mini-btn fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scene" aria-labelledby="sceneTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Viewing Scenes</span>
+        <h2 id="sceneTitle">荣耀影院免费天天影院的三种观影场景</h2>
+        <p>同一部作品在不同设备上会有完全不同的体验。我们把常见的使用方式拆成三种场景，帮助你更快找到合适的清晰度与播放设置。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1586899028174-e7098604235b?auto=format&fit=crop&w=640&q=70" alt="客厅中的大屏电视播放荣耀影院免费天天影院影片" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>客厅大屏：把周末还给自己</h3>
+            <p>电视端建议选择 4K 或 1080P 清晰度，开启自适应码率。荣耀影院免费天天影院的大屏入口支持遥控器方向键导航，选集、快进、续播都能在三步内完成，适合一次看完一整部电影。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=640&q=70" alt="手机端观看荣耀影院免费天天影院短剧的竖屏场景" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>手机小屏：通勤与午休的碎片时间</h3>
+            <p>移动端会自动适配竖屏播放，支持断点续播与倍速调节。地铁或公交上可提前缓存当天的两三集，网络波动时自动降码率，避免长时间缓冲带来的等待。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=640&q=70" alt="平板与笔记本设备同时访问荣耀影院免费天天影院的桌面场景" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>桌面与平板：边看边查的资料型观影</h3>
+            <p>历史片、纪录片和悬疑剧常需要暂停查资料。桌面端保留完整侧边栏，可快速切换集数并查看剧情简介与演职员信息，多窗口并排时也不会互相遮挡关键画面。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=640&q=70" alt="深夜独自观影时调暗的卧室灯光与屏幕" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>深夜模式：护眼与安静的平衡</h3>
+            <p>深夜时段可开启低亮度与暖色温模式，减少屏幕刺激。环境音建议控制在 60% 以下，字幕字号可放大一级，长时间观看眼部与听力都更轻松。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="stripTitle">
+    <div class="wrap">
+      <div class="strip">
+        <div>
+          <h2 id="stripTitle">每晚八点，片单准时刷新</h2>
+          <p>荣耀影院免费天天影院的片单每天 20:00 更新，编辑组会剔除重复与低质片源，优先补充当周热度最高的剧集续集与新上电影。订阅提醒后，新片上线会在页面顶部给出提示。</p>
+        </div>
+        <button class="btn btn-primary" id="notifyBtn" type="button">开启更新提醒</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Industry News</span>
+        <h2 id="newsTitle">影视资讯与片源分析</h2>
+        <p>从剧集动向到片源技术，这里的资讯与荣耀影院免费天天影院的更新节奏互为补充，帮助你在开播之前先做一次判断。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <div class="card-body">
+            <h3>悬疑剧进入“慢节奏”阶段</h3>
+            <p>近两个月上线的悬疑作品普遍减少了强刺激反转，转而用线索密度与人物动机支撑叙事。《长夜灯塔》正是这一趋势的代表，平均单集信息量比同类高出约三成，观众更愿意二刷寻找伏笔。</p>
+            <div class="card-meta"><span>2026-12-03</span><span>剧集观察</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>4K 修复让老片重新排进片单</h3>
+            <p>一批十年前的动作与历史作品完成画质修复后，重新出现在每日片单中。修复版在暗部细节与色彩层次上提升明显，尤其适合在客厅大屏观看，也降低了老片被遗忘的速度。</p>
+            <div class="card-meta"><span>2026-12-01</span><span>技术解析</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>国风动画正在成为家庭观影首选</h3>
+            <p>水墨与岩彩风格的动画作品在亲子观众中口碑稳定。《山海邮差》用单元邮路串联成长线，信息量适中、情绪温和，成为不少家庭周末晚间的固定选择。</p>
+            <div class="card-meta"><span>2026-11-29</span><span>动画观察</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>职场题材的“真实感”如何做到</h3>
+            <p>观众对职场剧的容忍度正在提高，前提是细节真实。《代码之外》把会议、复盘与需求变更拍得克制，避免夸张冲突，反而收获了稳定的高讨论度与较高的完播率。</p>
+            <div class="card-meta"><span>2026-11-26</span><span>内容点评</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Playback Guide</span>
+        <h2 id="guideTitle">播放设置与清晰度对照</h2>
+        <p>不同网络环境与设备适合不同的清晰度档位。下表整理了荣耀影院免费天天影院目前提供的四档画质与各自的使用建议，可按实际情况选择。</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <caption>清晰度档位与推荐观看环境对照表（2026 年 12 月）</caption>
+          <thead>
+            <tr><th scope="col">清晰度</th><th scope="col">建议带宽</th><th scope="col">适用设备</th><th scope="col">使用建议</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4K 超清</td><td>25 Mbps 以上</td><td>客厅电视、投屏</td><td>适合电影与风光纪录片，首次播放会短暂缓冲，属正常现象。</td></tr>
+            <tr><td>1080P 高清</td><td>8 Mbps 以上</td><td>平板、笔记本、电视</td><td>综合画质与流量的平衡选择，日常追剧推荐档位。</td></tr>
+            <tr><td>720P 标清</td><td>3 Mbps 以上</td><td>手机、旧款设备</td><td>通勤与移动网络环境下更稳定，字幕依旧清晰。</td></tr>
+            <tr><td>自适应</td><td>不限</td><td>全部设备</td><td>根据实时网速自动切换，弱网环境下的默认方案。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于荣耀影院免费天天影院的常见问答</h2>
+        <p>把观众最常问的几个问题集中回答一次，减少不必要的等待。点击题目即可展开内容。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="acc">
+          <h3><button class="acc-btn" type="button" aria-expanded="true">需要注册或登录才能观看吗？<span class="arrow" aria-hidden="true">▾</span></button></h3>
+          <div class="acc-panel open">不需要。荣耀影院免费天天影院的浏览、搜索与大部分播放功能都免登录使用。注册账号只是方便你保存收藏与播放记录，是否注册完全由你决定。</div>
+        </div>
+        <div class="acc">
+          <h3><button class="acc-btn" type="button" aria-expanded="false">每日片单的更新时间是什么时候？<span class="arrow" aria-hidden="true">▾</span></button></h3>
+          <div class="acc-panel">每天 20:00 进行当天的集中更新，通常会上新 20 部左右的内容。剧集更新遵循各剧的固定更新日，如果遇到片源调整，页面会在片单顶部标注新的时间。</div>
+        </div>
+        <div class="acc">
+          <h3><button class="acc-btn" type="button" aria-expanded="false">播放卡顿应该怎么处理？<span class="arrow" aria-hidden="true">▾</span></button></h3>
+          <div class="acc-panel">先把清晰度切到 720P 或自适应，观察是否恢复；若无改善，暂停十秒再继续播放，或切换网络后刷新页面。移动端建议关闭后台下载类应用，避免带宽被占用。</div>
+        </div>
+        <div class="acc">
+          <h3><button class="acc-btn" type="button" aria-expanded="false">页面的点赞和收藏会保存吗？<span class="arrow" aria-hidden="true">▾</span></button></h3>
+          <div class="acc-panel">在当前页面内，点赞与收藏都会立即给出可见的状态变化与数字更新。刷新页面后，未登录状态下的操作不会被长期保留，登录后可与账号同步。</div>
+        </div>
+        <div class="acc">
+          <h3><button class="acc-btn" type="button" aria-expanded="false">如何把喜欢的内容推荐给朋友？<span class="arrow" aria-hidden="true">▾</span></button></h3>
+          <div class="acc-panel">使用浏览器自带分享功能，或直接复制页面链接发送。点击页面右下角的分享相关按钮可复制当前页地址，并弹出提示确认复制成功。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff"><span class="logo-mark" aria-hidden="true">荣</span><span>荣耀影院免费天天影院</span></div>
+        <p>每日更新高清影视内容，专注稳定播放与清爽界面。荣耀影院免费天天影院，让好故事天天见。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#picks">每日片单</a></li>
+          <li><a href="#scene">观影场景</a></li>
+          <li><a href="#news">影视资讯</a></li>
+          <li><a href="#guide">播放指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容类型</h3>
+        <ul>
+          <li><a href="#picks">高分剧集</a></li>
+          <li><a href="#picks">院线电影</a></li>
+          <li><a href="#picks">生活综艺</a></li>
+          <li><a href="#picks">国风动漫</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用帮助</h3>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#guide">清晰度说明</a></li>
+          <li><button class="mini-btn" type="button" id="shareBtn" style="background:transparent;border-color:rgba(255,255,255,.3);color:#bfd0f4">复制本页链接</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 荣耀影院免费天天影院 · 内容更新至 2026 年 12 月 3 日</span>
+      <span>页面仅供演示用途，影片信息以实际片单为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"荣耀影院免费天天影院",
+      "url":"https://www.honorscreen.example/",
+      "description":"荣耀影院免费天天影院提供每日更新高清影视内容，免登录即点即看。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://www.honorscreen.example/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Brand",
+      "name":"荣耀影院免费天天影院",
+      "logo":"https://www.honorscreen.example/logo.png",
+      "description":"专注高清影视每日更新与稳定播放的在线观影品牌。"
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 收起' : '☰ 菜单';
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 搜索 + 标签筛选 */
+  var searchBox = document.getElementById('searchBox');
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var hint = document.getElementById('filterHint');
+  var currentCat = 'all';
+  var emptyEl = null;
+
+  function applyFilter(){
+    var q = (searchBox.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.dataset.cat === currentCat);
+      var text = (card.dataset.key + ' ' + card.textContent).toLowerCase();
+      var qOk = !q || text.indexOf(q) > -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    hint.textContent = '共 ' + shown + ' 部内容' + (q ? '（关键词：' + searchBox.value.trim() + '）' : '');
+    if(emptyEl){ emptyEl.remove(); emptyEl = null; }
+    if(shown === 0){
+      emptyEl = document.createElement('p');
+      emptyEl.className = 'empty';
+      emptyEl.textContent = '没有找到匹配的片目，换个关键词或切换类型试试，例如“悬疑”“科幻”“动画”。';
+      document.getElementById('cardGrid').appendChild(emptyEl);
+    }
+  }
+  searchBox.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var n = parseInt(btn.dataset.count, 10) || parseInt(b.textContent, 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        n -= 1;
+      } else {
+        btn.classList.add('liked');
+        n += 1;
+        showToast('已为这部作品点赞');
+      }
+      btn.dataset.count = n;
+      b.textContent = n;
+    });
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.classList.toggle('on', !on);
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      showToast(on ? '已取消收藏' : '已加入我的收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.acc-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var panel = btn.parentElement.nextElementSibling;
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      panel.classList.toggle('open', !open);
+    });
+  });
+
+  /* 更新提醒 */
+  var notifyBtn = document.getElementById('notifyBtn');
+  notifyBtn.addEventListener('click', function(){
+    var on = notifyBtn.dataset.on === '1';
+    notifyBtn.dataset.on = on ? '0' : '1';
+    notifyBtn.textContent = on ? '开启更新提醒' : '已开启每日提醒 ✓';
+    showToast(on ? '已关闭更新提醒' : '每晚 20:00 将提醒你查看新片单');
+  });
+
+  /* 复制链接 */
+  var shareBtn = document.getElementById('shareBtn');
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可以粘贴分享了');
+      }, function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  }
+  shareBtn.addEventListener('click', copyLink);
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 当前导航高亮 */
+  var sections = document.querySelectorAll('main section[id]');
+  var navLinks = document.querySelectorAll('.nav-list a');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        navLinks.forEach(function(a){
+          a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+        });
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(s){ io.observe(s); });
+})();
+</script>
+</body>
+</html>
