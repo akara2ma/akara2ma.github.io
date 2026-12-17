@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javadb中文_Java数据库中文文档_JavaDB开发指南</title>
+<meta name="description" content="javadb中文官方站，提供 Java 数据库中文文档、嵌入式数据库教程、SQL 示例与性能优化实践，助力开发者快速上手 JavaDB 中文开发。">
+<meta name="keywords" content="javadb中文,Java数据库中文文档,嵌入式数据库教程,SQL示例,JavaDB开发指南">
+<meta name="author" content="JavaDB中文社区">
+<link rel="canonical" href="https://www.javadb-zh.example/">
+<meta property="og:title" content="javadb中文_Java数据库中文文档_JavaDB开发指南">
+<meta property="og:description" content="javadb中文官方站，提供 Java 数据库中文文档、嵌入式数据库教程、SQL 示例与性能优化实践。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta name="theme-color" content="#1f5f8b">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "javadb中文",
+  "alternateName": "JavaDB中文社区",
+  "url": "https://www.javadb-zh.example/",
+  "description": "javadb中文官方站，聚焦 Java 数据库中文文档、嵌入式数据库教程与 SQL 优化实践。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.javadb-zh.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "javadb中文",
+  "url": "https://www.javadb-zh.example/",
+  "logo": "https://www.javadb-zh.example/logo.png",
+  "foundingDate": "2019-05-18",
+  "sameAs": [
+    "https://github.com/javadb-zh",
+    "https://weibo.com/javadbzh"
+  ]
+}
+</script>
+<style>
+:root{
+  --c-primary:#1f5f8b;
+  --c-primary-dark:#154460;
+  --c-primary-light:#e7f0f7;
+  --c-accent:#e08a3c;
+  --c-accent-soft:#fdf1e3;
+  --c-ink:#1c2731;
+  --c-ink-2:#4a5c69;
+  --c-line:#d5e0e8;
+  --c-bg:#f6f9fb;
+  --c-white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(24,58,84,.10);
+  --shadow-lg:0 14px 44px rgba(24,58,84,.16);
+  --max:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--c-ink);
+  background:var(--c-bg);
+  line-height:1.8;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--c-primary);text-decoration:none;}
+a:hover{color:var(--c-primary-dark);text-decoration:underline;}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--c-accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+.wrap{width:92%;max-width:var(--max);margin:0 auto;}
+.skip-link{
+  position:absolute;left:-9999px;top:0;background:var(--c-primary);color:#fff;
+  padding:.6rem 1rem;z-index:200;border-radius:0 0 8px 0;
+}
+.skip-link:focus{left:0;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--c-line);
+}
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.75rem 0;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;letter-spacing:.02em;color:var(--c-primary-dark);}
+.brand:hover{text-decoration:none;}
+.brand-mark{
+  width:2.2rem;height:2.2rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--c-primary),#3a8fc0);
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(31,95,139,.35);
+}
+.brand small{display:block;font-size:.7rem;font-weight:500;color:var(--c-ink-2);letter-spacing:.14em;}
+.nav-toggle{
+  display:none;background:var(--c-white);border:1px solid var(--c-line);
+  border-radius:10px;padding:.45rem .7rem;font-size:1rem;color:var(--c-primary-dark);
+  cursor:pointer;
+}
+.nav-list{
+  list-style:none;display:flex;gap:.25rem;margin:0;padding:0;flex-wrap:wrap;
+}
+.nav-list a{
+  display:block;padding:.45rem .8rem;border-radius:8px;font-size:.95rem;
+  color:var(--c-ink-2);transition:background .2s,color .2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:var(--c-primary-light);color:var(--c-primary-dark);text-decoration:none;}
+.nav-list a[aria-current="true"]{background:var(--c-primary);color:#fff;}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(1200px 500px at 82% -10%,rgba(224,138,60,.18),transparent 60%),
+    linear-gradient(160deg,#f0f7fc 0%,#e4eef6 55%,#f6f9fb 100%);
+  padding:clamp(2.4rem,6vw,4.4rem) 0;
+  border-bottom:1px solid var(--c-line);
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--c-white);border:1px solid var(--c-line);
+  color:var(--c-primary-dark);font-size:.8rem;font-weight:700;letter-spacing:.08em;
+  padding:.32rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--c-accent);}
+h1{font-size:clamp(1.85rem,4.4vw,2.85rem);line-height:1.28;margin:0 0 1rem;letter-spacing:-.01em;}
+h1 span{color:var(--c-primary);}
+.hero p{color:var(--c-ink-2);font-size:1.03rem;margin:0 0 1.4rem;max-width:44rem;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.75rem 1.4rem;border-radius:10px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--c-primary);color:#fff;box-shadow:0 6px 18px rgba(31,95,139,.30);}
+.btn-primary:hover{background:var(--c-primary-dark);color:#fff;transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:var(--c-white);color:var(--c-primary-dark);border-color:var(--c-line);}
+.btn-ghost:hover{border-color:var(--c-primary);color:var(--c-primary-dark);transform:translateY(-2px);text-decoration:none;}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.9rem;
+}
+.stat-box{background:rgba(255,255,255,.78);border:1px solid var(--c-line);border-radius:12px;padding:.8rem .9rem;}
+.stat-box strong{display:block;font-size:1.35rem;color:var(--c-primary-dark);line-height:1.3;}
+.stat-box span{font-size:.8rem;color:var(--c-ink-2);}
+.hero-media{
+  position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg);
+  border:1px solid #fff;
+}
+.hero-media img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-badge{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.92);
+  border-radius:10px;padding:.5rem .8rem;font-size:.8rem;font-weight:700;color:var(--c-primary-dark);
+  box-shadow:var(--shadow);
+}
+
+/* Sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0;}
+.section-head{max-width:56rem;margin-bottom:1.8rem;}
+.section-head h2{font-size:clamp(1.4rem,2.8vw,2rem);margin:0 0 .6rem;line-height:1.35;}
+.section-head p{color:var(--c-ink-2);margin:0;font-size:.98rem;}
+.kicker{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.16em;
+  color:var(--c-accent);text-transform:uppercase;margin-bottom:.5rem;
+}
+.alt-bg{background:var(--c-white);border-top:1px solid var(--c-line);border-bottom:1px solid var(--c-line);}
+
+/* Feature grid */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.2rem;}
+.card{
+  background:var(--c-white);border:1px solid var(--c-line);border-radius:var(--radius);
+  padding:1.4rem;transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#b9d2e3;}
+.card h3{font-size:1.08rem;margin:.6rem 0 .5rem;}
+.card p{font-size:.9rem;color:var(--c-ink-2);margin:0;}
+.icon-chip{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+  background:var(--c-primary-light);color:var(--c-primary-dark);font-weight:800;font-size:1rem;
+}
+
+/* Knowledge / doc split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:start;}
+.article-body p{color:var(--c-ink-2);margin:0 0 1rem;font-size:.97rem;}
+.article-body h3{font-size:1.12rem;margin:1.4rem 0 .5rem;color:var(--c-primary-dark);}
+.article-body ul{padding-left:1.1rem;color:var(--c-ink-2);font-size:.95rem;margin:0 0 1rem;}
+.article-body li{margin-bottom:.35rem;}
+.figure-card{background:var(--c-white);border:1px solid var(--c-line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.figure-card img{width:100%;aspect-ratio:16/11;object-fit:cover;}
+.figure-card figcaption{padding:.8rem 1rem;font-size:.82rem;color:var(--c-ink-2);border-top:1px solid var(--c-line);}
+
+/* Code block */
+.code-panel{
+  background:#122b3c;color:#dbe9f4;border-radius:var(--radius);padding:1.1rem 1.2rem;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  font-size:.85rem;line-height:1.75;overflow-x:auto;margin:0 0 1rem;
+  box-shadow:var(--shadow);
+}
+.code-panel .c-key{color:#7fd3ff;}
+.code-panel .c-str{color:#f3c07b;}
+.code-panel .c-com{color:#7b97ab;}
+
+/* Filter + search */
+.toolbar{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-bottom:1.4rem;}
+.search-wrap{position:relative;flex:1 1 16rem;min-width:14rem;}
+.search-wrap input{
+  width:100%;padding:.7rem .9rem .7rem 2.4rem;border-radius:10px;
+  border:1px solid var(--c-line);font-size:.95rem;background:var(--c-white);color:var(--c-ink);
+}
+.search-wrap input:focus{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 3px rgba(31,95,139,.15);}
+.search-wrap::before{
+  content:"⌕";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);
+  font-size:1.1rem;color:var(--c-ink-2);pointer-events:none;
+}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--c-line);background:var(--c-white);color:var(--c-ink-2);
+  padding:.5rem 1rem;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--c-primary);color:var(--c-primary-dark);}
+.chip[aria-pressed="true"]{background:var(--c-primary);border-color:var(--c-primary);color:#fff;}
+.result-note{font-size:.85rem;color:var(--c-ink-2);margin:0 0 1.2rem;}
+
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.15rem;}
+.doc-item{
+  background:var(--c-white);border:1px solid var(--c-line);border-radius:var(--radius);
+  padding:1.25rem;display:flex;flex-direction:column;gap:.55rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.doc-item:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.doc-item.hidden{display:none;}
+.doc-meta{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--c-ink-2);}
+.tag{
+  display:inline-block;background:var(--c-accent-soft);color:#a15c12;
+  font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;
+}
+.doc-item h3{font-size:1.03rem;margin:0;line-height:1.5;}
+.doc-item p{font-size:.88rem;color:var(--c-ink-2);margin:0;}
+.doc-item .more{font-size:.85rem;font-weight:700;color:var(--c-primary);margin-top:.2rem;align-self:flex-start;}
+
+/* Timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative;}
+.timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--c-line);}
+.timeline li{position:relative;padding:0 0 1.5rem 2.2rem;}
+.timeline li::before{
+  content:"";position:absolute;left:2px;top:.55rem;width:14px;height:14px;border-radius:50%;
+  background:var(--c-white);border:3px solid var(--c-primary);
+}
+.timeline time{display:block;font-size:.76rem;font-weight:800;color:var(--c-accent);letter-spacing:.05em;}
+.timeline h3{font-size:1rem;margin:.2rem 0 .3rem;}
+.timeline p{font-size:.89rem;color:var(--c-ink-2);margin:0;}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem;}
+details.faq{
+  background:var(--c-white);border:1px solid var(--c-line);border-radius:12px;
+  overflow:hidden;transition:border-color .2s,box-shadow .2s;
+}
+details.faq[open]{border-color:#b9d2e3;box-shadow:var(--shadow);}
+details.faq summary{
+  cursor:pointer;padding:1rem 1.2rem;font-weight:700;font-size:.98rem;
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  color:var(--c-ink);
+}
+details.faq summary::-webkit-details-marker{display:none;}
+details.faq summary::after{
+  content:"+";font-size:1.3rem;color:var(--c-primary);font-weight:700;line-height:1;
+  transition:transform .2s;
+}
+details.faq[open] summary::after{transform:rotate(45deg);}
+details.faq .faq-body{padding:0 1.2rem 1.1rem;font-size:.92rem;color:var(--c-ink-2);}
+details.faq .faq-body p{margin:0 0 .6rem;}
+
+/* Interaction bar on cards */
+.engage{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.4rem;}
+.engage button{
+  background:var(--c-white);border:1px solid var(--c-line);border-radius:999px;
+  padding:.35rem .85rem;font-size:.82rem;color:var(--c-ink-2);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.35rem;transition:all .18s;
+}
+.engage button:hover{border-color:var(--c-primary);color:var(--c-primary-dark);}
+.engage button.active{background:var(--c-primary-light);border-color:var(--c-primary);color:var(--c-primary-dark);font-weight:700;}
+.engage button.liked{background:#fde8e8;border-color:#e07b7b;color:#b33a3a;font-weight:700;}
+.engage button.saved{background:var(--c-accent-soft);border-color:var(--c-accent);color:#a15c12;font-weight:700;}
+
+/* Reviews */
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.15rem;}
+.review{
+  background:var(--c-white);border:1px solid var(--c-line);border-radius:var(--radius);
+  padding:1.3rem;display:flex;flex-direction:column;gap:.7rem;
+}
+.review .stars{color:var(--c-accent);font-size:.9rem;letter-spacing:.1em;}
+.review blockquote{margin:0;font-size:.92rem;color:var(--c-ink-2);}
+.review .who{display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:700;color:var(--c-ink);}
+.avatar{
+  width:2.1rem;height:2.1rem;border-radius:50%;background:var(--c-primary-light);
+  color:var(--c-primary-dark);display:grid;place-items:center;font-size:.8rem;font-weight:800;
+}
+.review .who span{font-weight:500;color:var(--c-ink-2);display:block;font-size:.76rem;}
+
+/* CTA */
+.cta-band{
+  background:linear-gradient(135deg,var(--c-primary-dark),#2a7cad);
+  color:#eaf4fb;border-radius:20px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+  box-shadow:var(--shadow-lg);
+}
+.cta-band h2{color:#fff;font-size:clamp(1.35rem,2.8vw,1.9rem);margin:0 0 .7rem;line-height:1.4;}
+.cta-band p{color:#c9e0f0;margin:0 0 1.2rem;font-size:.96rem;}
+.cta-band .btn-primary{background:var(--c-accent);box-shadow:0 6px 18px rgba(224,138,60,.4);}
+.cta-band .btn-primary:hover{background:#c97326;}
+.cta-band .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff;}
+.cta-list{list-style:none;margin:0;padding:0;font-size:.9rem;color:#d7e9f6;}
+.cta-list li{padding:.35rem 0 .35rem 1.4rem;position:relative;}
+.cta-list li::before{content:"✓";position:absolute;left:0;color:var(--c-accent);font-weight:800;}
+
+/* Footer */
+.site-footer{background:#122b3c;color:#b8cede;padding:2.6rem 0 1.4rem;margin-top:0;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h3{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.04em;}
+.site-footer p{font-size:.85rem;margin:0 0 .8rem;color:#9fb8ca;}
+.site-footer ul{list-style:none;margin:0;padding:0;font-size:.85rem;}
+.site-footer li{margin-bottom:.45rem;}
+.site-footer a{color:#b8cede;}
+.site-footer a:hover{color:#fff;}
+.footer-brand{display:flex;align-items:center;gap:.6rem;font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:.8rem;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8fa9bb;
+}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:120;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:none;cursor:pointer;
+  background:var(--c-primary);color:#fff;font-size:1.15rem;font-weight:800;
+  box-shadow:0 8px 22px rgba(31,95,139,.4);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+.to-top:hover{background:var(--c-primary-dark);}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#122b3c;color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.88rem;box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;
+  transition:all .25s;z-index:200;max-width:88vw;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(12,30,44,.55);backdrop-filter:blur(3px);
+  display:grid;place-items:center;padding:1.2rem;z-index:300;
+  opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s;
+}
+.modal-backdrop.show{opacity:1;visibility:visible;}
+.modal{
+  background:var(--c-white);border-radius:16px;max-width:32rem;width:100%;
+  padding:1.6rem;box-shadow:var(--shadow-lg);max-height:88vh;overflow-y:auto;
+  transform:translateY(12px);transition:transform .22s;
+}
+.modal-backdrop.show .modal{transform:translateY(0);}
+.modal h3{margin:0 0 .6rem;font-size:1.15rem;}
+.modal p{font-size:.9rem;color:var(--c-ink-2);margin:0 0 1rem;}
+.modal-actions{display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap;}
+.modal .field{margin-bottom:.9rem;}
+.modal label{display:block;font-size:.85rem;font-weight:700;margin-bottom:.3rem;}
+.modal input[type="text"],.modal textarea{
+  width:100%;padding:.6rem .8rem;border:1px solid var(--c-line);border-radius:9px;
+  font-size:.9rem;font-family:inherit;
+}
+.modal textarea{min-height:5rem;resize:vertical;}
+.modal input:focus,.modal textarea:focus{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 3px rgba(31,95,139,.15);}
+
+/* Media queries */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;}
+  .hero-media{order:-1;}
+  .split{grid-template-columns:1fr;gap:2rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .cta-band{grid-template-columns:1fr;gap:1.4rem;}
+}
+@media (max-width:768px){
+  body{font-size:.97rem;}
+  .nav-toggle{display:inline-flex;align-items:center;gap:.4rem;}
+  .nav-list{
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--c-white);border-bottom:1px solid var(--c-line);
+    flex-direction:column;padding:.6rem .8rem 1rem;gap:.2rem;
+    box-shadow:var(--shadow);
+    display:none;
+  }
+  .nav-list.open{display:flex;}
+  .nav-list a{padding:.7rem .8rem;font-size:.98rem;}
+  .site-header .wrap{position:relative;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .timeline li{padding-left:1.9rem;}
+  .toolbar{flex-direction:column;align-items:stretch;}
+  .chips{overflow-x:auto;padding-bottom:.2rem;flex-wrap:nowrap;}
+  .chip{white-space:nowrap;}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr;}
+  .btn{width:100%;justify-content:center;}
+  .hero-actions{flex-direction:column;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;animation:none !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="brand" href="#top" aria-label="javadb中文 首页">
+      <span class="brand-mark">JD</span>
+      <span>javadb中文<small>JAVADB ZH COMMUNITY</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">
+      ☰ 导航
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#overview">平台概览</a></li>
+        <li><a href="#docs">文档中心</a></li>
+        <li><a href="#practice">开发实践</a></li>
+        <li><a href="#news">社区动态</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Java 数据库中文社区</span>
+        <h1>javadb中文，让 <span>Java 数据库</span> 开发更顺畅</h1>
+        <p>javadb中文是一个面向国内开发者的 Java 数据库中文知识站点，系统整理嵌入式数据库、JDBC 连接、SQL 调优与事务管理的中文资料。无论你是第一次接触 Java 数据库，还是在生产环境里排查慢查询，都可以在这里找到清晰、可直接落地的中文教程与示例代码。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#docs">浏览中文文档</a>
+          <a class="btn btn-ghost" href="#practice">查看开发实践</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box"><strong>680+</strong><span>中文文档条目</span></div>
+          <div class="stat-box"><strong>42</strong><span>实战示例项目</span></div>
+          <div class="stat-box"><strong>1.6万</strong><span>注册开发者</span></div>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80" alt="工程师在双屏前调试 Java 数据库连接与 SQL 查询" loading="eager" width="1000" height="750">
+        <figcaption class="hero-badge">javadb中文 · 数据库实战手册</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Overview</span>
+        <h2>javadb中文能为你做什么</h2>
+        <p>我们把零散的英文资料、官方手册与一线经验重新组织成中文学习路径，覆盖从环境搭建到性能调优的完整链路，让 Java 数据库的中文阅读体验更连贯、更可信。</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card">
+          <div class="icon-chip">01</div>
+          <h3>中文文档体系</h3>
+          <p>按「入门—进阶—进阶调优」三层结构重新编排 Java 数据库中文文档，术语统一并附英文对照，查阅效率更高。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip">02</div>
+          <h3>嵌入式数据库入门</h3>
+          <p>面向单机应用与桌面工具，讲解嵌入式数据库的启动方式、文件位置、备份恢复与多版本兼容策略。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip">03</div>
+          <h3>JDBC 与连接池</h3>
+          <p>从 DriverManager 到连接池配置，给出可直接复用的中文示例，帮助开发者绕开常见连接泄漏与超时问题。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip">04</div>
+          <h3>SQL 示例库</h3>
+          <p>收录建表、索引、分页、批量写入与事务控制等高频 SQL 场景，每条示例都配中文注释和预期结果说明。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip">05</div>
+          <h3>性能与诊断</h3>
+          <p>整理执行计划解读、锁等待分析、日志定位等中文诊断方法，帮助快速判断 Java 数据库的性能瓶颈。</p>
+        </article>
+        <article class="card">
+          <div class="icon-chip">06</div>
+          <h3>社区答疑互助</h3>
+          <p>开发者可在社区提问、提交真实案例，运维与后端同学共同给出可执行的排查建议，沉淀为中文知识库。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="docs">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Documentation</span>
+        <h2>javadb中文文档中心</h2>
+        <p>按主题筛选或直接搜索关键词，快速定位你需要的 Java 数据库中文资料。所有条目均提供中文摘要与示例要点。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <label for="docSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索文档</label>
+          <input type="search" id="docSearch" placeholder="搜索：连接池、索引、事务、备份…" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="文档分类筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="入门" aria-pressed="false">入门</button>
+          <button class="chip" data-filter="SQL" aria-pressed="false">SQL</button>
+          <button class="chip" data-filter="调优" aria-pressed="false">调优</button>
+          <button class="chip" data-filter="运维" aria-pressed="false">运维</button>
+        </div>
+      </div>
+      <p class="result-note" id="resultNote" aria-live="polite">共 8 条中文文档条目</p>
+
+      <div class="doc-grid" id="docGrid">
+        <article class="doc-item" data-cat="入门" data-title="环境搭建 快速开始 Java 数据库">
+          <div class="doc-meta"><span class="tag">入门</span><span>阅读约 6 分钟</span></div>
+          <h3>5 分钟完成 Java 数据库本地环境搭建</h3>
+          <p>从依赖引入、驱动注册到首次建表，一步步完成嵌入式数据库的中文快速上手流程，并说明常见目录权限问题。</p>
+          <span class="more">查看中文指南 →</span>
+        </article>
+        <article class="doc-item" data-cat="调优" data-title="连接池 配置 超时 监控">
+          <div class="doc-meta"><span class="tag">调优</span><span>阅读约 9 分钟</span></div>
+          <h3>连接池参数调优：并发与超时的平衡</h3>
+          <p>分析最大连接数、空闲回收与获取超时的相互作用，给出压测数据下的中文调参建议与监控指标清单。</p>
+          <span class="more">查看中文指南 →</span>
+        </article>
+        <article class="doc-item" data-cat="SQL" data-title="索引 执行计划 慢查询">
+          <div class="doc-meta"><span class="tag">SQL</span><span>阅读约 8 分钟</span></div>
+          <h3>读懂执行计划：索引失效的 7 个信号</h3>
+          <p>结合典型 SQL 示例，讲解全表扫描、隐式类型转换与复合索引顺序问题，并给出中文改写对照表。</p>
+          <span class="more">查看中文指南 →</span>
+        </article>
+        <article class="doc-item" data-cat="入门" data-title="JDBC 事务 入门">
+          <div class="doc-meta"><span class="tag">入门</span><span>阅读约 7 分钟</span></div>
+          <h3>JDBC 事务入门：提交、回滚与保存点</h3>
+          <p>说明自动提交模式的默认行为，演示手动事务与保存点的中文示例，帮助理解异常回滚的正确写法。</p>
+          <span class="more">查看中文指南 →</span>
+        </article>
+        <article class="doc-item" data-cat="运维" data-title="备份 恢复 迁移 数据量">
+          <div class="doc-meta"><span class="tag">运维</span><span>阅读约 10 分钟</span></div>
+          <h3>备份与恢复：中小型应用的稳妥方案</h3>
+          <p>介绍在线备份、文件级复制与版本升级迁移的操作顺序，附中文检查清单，降低数据丢失风险。</p>
+          <span class="more">查看中文指南 →</span>
+        </article>
+        <article class="doc-item" data-cat="SQL" data-title="批量 写入 性能 分页">
+          <div class="doc-meta"><span class="tag">SQL</span><span>阅读约 6 分钟</span></div>
+          <h3>批量写入与分页查询的高效写法</h3>
+          <p>对比逐条插入与批处理提交的性能差异，讲解游标分页与偏移分页在数据量增长后的表现变化。</p>
+          <span class="more">查看中文指南 →</span>
+        </article>
+        <article class="doc-item" data-cat="调优" data-title="锁等待 死锁 诊断">
+          <div class="doc-meta"><span class="tag">调优</span><span>阅读约 9 分钟</span></div>
+          <h3>锁等待与死锁诊断的排查路径</h3>
+          <p>从日志与锁视图入手，梳理 Java 应用层并发写入导致死锁的常见模式，并给出中文修复建议。</p>
+          <span class="more">查看中文指南 →</span>
+        </article>
+        <article class="doc-item" data-cat="运维" data-title="日志 审计 监控 告警">
+          <div class="doc-meta"><span class="tag">运维</span><span>阅读约 7 分钟</span></div>
+          <h3>日志审计与监控告警的最小配置</h3>
+          <p>梳理数据库日志级别、审计开关与告警阈值的搭配方式，用中文说明如何避免日志膨胀拖慢写入。</p>
+          <span class="more">查看中文指南 →</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <div class="wrap">
+      <div class="split">
+        <div class="article-body">
+          <span class="kicker">Practice</span>
+          <h2>Java 数据库开发实践要点</h2>
+          <p>在实际项目中，Java 数据库的使用难点往往不在单条 SQL，而在连接管理、事务边界与数据一致性之间的配合。javadb中文把一线项目中反复出现的问题整理成可复用的中文实践要点，帮助团队少走弯路。</p>
+          <h3>连接要复用，但不要无限复用</h3>
+          <p>频繁创建连接会显著抬高延迟，而长期持有大量连接则可能耗尽数据库会话资源。合理的做法是使用连接池并设置获取超时，同时在业务代码中确保连接在 finally 或 try-with-resources 中释放。</p>
+          <h3>事务边界放在业务层</h3>
+          <p>将事务边界放在服务层，而不是分散在多个 DAO 方法内部，可以避免「部分提交」造成的脏数据。对于批量处理，建议按批次提交并记录进度，便于失败后重试。</p>
+          <h3>索引服务于查询路径</h3>
+          <p>索引设计应当围绕真实查询路径展开：先确认高频查询的过滤条件与排序字段，再决定复合索引的列顺序。上线后借助执行计划复核，及时清理冗余索引。</p>
+          <ul>
+            <li>为每个连接池设置清晰的获取超时与空闲回收策略。</li>
+            <li>批量数据导入采用分批提交，并保留可重入的进度标记。</li>
+            <li>为关键查询建立执行计划基线，定期复核偏差。</li>
+            <li>在测试环境模拟并发写入，提前暴露锁等待风险。</li>
+          </ul>
+          <pre class="code-panel"><code><span class="c-com">// javadb中文示例：使用 try-with-resources 管理连接</span>
+<span class="c-key">try</span> (Connection conn = dataSource.getConnection();
+     PreparedStatement ps = conn.prepareStatement(
+         <span class="c-str">"INSERT INTO article(title, author, created_at) VALUES (?,?,?)"</span>)) {
+    ps.setString(1, <span class="c-str">"Java 数据库事务入门"</span>);
+    ps.setString(2, <span class="c-str">"javadb中文"</span>);
+    ps.setTimestamp(3, <span class="c-key">new</span> Timestamp(System.currentTimeMillis()));
+    ps.executeUpdate();
+}</code></pre>
+        </div>
+        <figure class="figure-card">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=80" alt="开发者查看 Java 数据库表结构与索引设计的界面截图" loading="lazy" width="900" height="620">
+          <figcaption>按查询路径设计索引与表结构，是 Java 数据库实践中的关键一步。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Voices</span>
+        <h2>开发者如何评价 javadb中文</h2>
+        <p>来自后端开发、运维与独立开发者的真实使用感受，聚焦中文文档的可读性与示例的可用性。</p>
+      </div>
+      <div class="review-grid">
+        <article class="review">
+          <div class="stars" aria-label="五星好评">★★★★★</div>
+          <blockquote>“以前查 Java 数据库资料要在英文手册里来回跳，接受一个概念要花很久。javadb中文把术语和示例串起来了，第一次就知道该从哪里入手。”</blockquote>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">周</span>
+            <div>周明远<span>后端开发 · 杭州</span></div>
+          </div>
+          <div class="engage">
+            <button class="like-btn" type="button" aria-label="点赞这条评价">👍 有帮助 <span class="count" data-base="26">26</span></button>
+            <button class="save-btn" type="button" aria-label="收藏这条评价">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="四星半评价">★★★★☆</div>
+          <blockquote>“连接池调优那篇讲得很实在，直接对应我们线上遇到的获取超时问题。照着中文文档调整参数之后，排查时间明显缩短。”</blockquote>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">林</span>
+            <div>林雨晴<span>运维工程师 · 成都</span></div>
+          </div>
+          <div class="engage">
+            <button class="like-btn" type="button" aria-label="点赞这条评价">👍 有帮助 <span class="count" data-base="18">18</span></button>
+            <button class="save-btn" type="button" aria-label="收藏这条评价">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="五星好评">★★★★★</div>
+          <blockquote>“独立项目里用嵌入式数据库，最怕升级迁移踩坑。javadb中文的备份恢复清单很实用，我直接照着做，省了不少试错。”</blockquote>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">陈</span>
+            <div>陈启帆<span>独立开发者 · 深圳</span></div>
+          </div>
+          <div class="engage">
+            <button class="like-btn" type="button" aria-label="点赞这条评价">👍 有帮助 <span class="count" data-base="31">31</span></button>
+            <button class="save-btn" type="button" aria-label="收藏这条评价">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Updates</span>
+        <h2>社区动态与内容更新</h2>
+        <p>记录 javadb中文近期完成的中文文档修订、示例完善与线下交流活动，便于开发者了解最新变化。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-11-26">2026 年 11 月 26 日</time>
+          <h3>执行计划中文对照表上线</h3>
+          <p>新增 30 组执行计划常见文本的中文解释与优化建议，覆盖索引扫描、排序、哈希连接等场景，便于快速判断 SQL 瓶颈。</p>
+        </li>
+        <li>
+          <time datetime="2026-10-15">2026 年 10 月 15 日</time>
+          <h3>连接池调优案例集完成第一轮复核</h3>
+          <p>社区志愿者对 12 个真实连接池故障案例进行了中文重写，补充了压测数据与配置片段，强调获取超时与空闲回收的配合。</p>
+        </li>
+        <li>
+          <time datetime="2026-09-03">2026 年 9 月 3 日</time>
+          <h3>嵌入式数据库迁移手册发布</h3>
+          <p>整理版本升级与数据文件迁移的标准步骤，附带回滚检查清单，帮助中小团队在升级时降低数据风险。</p>
+        </li>
+        <li>
+          <time datetime="2026-08-11">2026 年 8 月 11 日</time>
+          <h3>华东开发者线下交流举行</h3>
+          <p>围绕 Java 数据库的并发写入与事务边界展开讨论，现场分享了批量提交与重试机制的设计经验，并整理成中文纪要。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="alt-bg" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于 javadb中文的常见问题</h2>
+        <p>整理开发者最常提出的问题，点击即可展开中文解答。</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>javadb中文适合什么水平的开发者？</summary>
+          <div class="faq-body">
+            <p>站点内容按入门、进阶与调优三层组织。刚接触 Java 数据库的开发者可以从环境搭建与 JDBC 事务入门开始；有经验的工程师可直接查阅执行计划、连接池调优和锁等待诊断等内容。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>中文文档的示例代码可以直接用于生产吗？</summary>
+          <div class="faq-body">
+            <p>示例代码侧重展示推荐写法与关键配置，经过社区复核后在测试环境验证过。用于生产前建议结合自身数据量、并发规模与部署环境做压力测试，并补充日志与监控。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>如何提交自己遇到的 Java 数据库问题或案例？</summary>
+          <div class="faq-body">
+            <p>可以在下方「加入我们」区域点击投稿按钮，填写问题背景、复现步骤与相关日志。社区志愿者会协助整理成中文案例，并在确认后发布到文档中心。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>javadb中文的内容多久更新一次？</summary>
+          <div class="faq-body">
+            <p>文档中心按双周节奏做常规修订，重大版本兼容性或高频问题出现后会在数日内补充说明。社区动态栏目会记录每次主要更新。</p>
+          </div>
+        </details>
+        <details class="faq">
+          <summary>是否支持团队内部培训与资料共建？</summary>
+          <div class="faq-body">
+            <p>支持。团队可基于 javadb中文的目录结构整理内部培训手册，欢迎把实践中发现的问题反馈回来。经整理后的中文案例会标注贡献来源。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>加入 javadb中文，一起完善 Java 数据库中文资料</h2>
+          <p>无论你擅长 Java 数据库开发、运维调优还是技术写作，都欢迎参与文档修订、示例补充与社区答疑，让中文资料更准确、更好用。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" id="openSubmit">投稿入口</button>
+            <button class="btn btn-ghost" type="button" id="copyLink">复制本页链接</button>
+          </div>
+        </div>
+        <ul class="cta-list">
+          <li>参与中文文档校对与术语统一</li>
+          <li>贡献真实案例与可复现示例</li>
+          <li>参与社区答疑，沉淀中文知识库</li>
+          <li>获取更新提醒，第一时间了解内容变化</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark">JD</span> javadb中文</div>
+        <p>javadb中文是面向国内开发者的 Java 数据库中文知识社区，持续输出嵌入式数据库教程、Java 数据库中文文档与 SQL 优化实践。</p>
+      </div>
+      <div>
+        <h3>文档栏目</h3>
+        <ul>
+          <li><a href="#docs">中文文档中心</a></li>
+          <li><a href="#practice">开发实践要点</a></li>
+          <li><a href="#docs">SQL 示例库</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>社区</h3>
+        <ul>
+          <li><a href="#news">社区动态</a></li>
+          <li><a href="#reviews">开发者评价</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与方式</h3>
+        <ul>
+          <li><a href="#join">投稿与共建</a></li>
+          <li><a href="#join">团队培训资料</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 javadb中文 · Java 数据库中文社区</span>
+      <span>关键词：javadb中文 · Java数据库中文文档 · 嵌入式数据库教程</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-backdrop" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <h3 id="submitTitle">投稿入口</h3>
+    <p>填写你的主题与简要说明，我们会整理成中文案例加入文档中心。</p>
+    <form id="submitForm">
+      <div class="field">
+        <label for="subName">称呼</label>
+        <input type="text" id="subName" placeholder="例如：周明远" required>
+      </div>
+      <div class="field">
+        <label for="subTopic">主题</label>
+        <input type="text" id="subTopic" placeholder="例如：连接池获取超时排查" required>
+      </div>
+      <div class="field">
+        <label for="subDesc">简要说明</label>
+        <textarea id="subDesc" placeholder="描述问题背景、复现步骤或希望补充的中文内容…" required></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" id="closeSubmit">取消</button>
+        <button class="btn btn-primary" type="submit">提交投稿</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮（基于滚动位置） */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-list a'));
+  function highlightNav(){
+    var pos = window.scrollY + 140;
+    var currentId = '';
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) currentId = sec.id;
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href').replace('#','');
+      if(href === currentId){ a.setAttribute('aria-current','true'); }
+      else { a.removeAttribute('aria-current'); }
+    });
+  }
+  window.addEventListener('scroll', highlightNav, {passive:true});
+  highlightNav();
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 文档搜索与分类筛选 */
+  var docGrid = document.getElementById('docGrid');
+  var docItems = Array.prototype.slice.call(docGrid.querySelectorAll('.doc-item'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('docSearch');
+  var resultNote = document.getElementById('resultNote');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    docItems.forEach(function(item){
+      var cat = item.getAttribute('data-cat');
+      var text = (item.textContent + ' ' + item.getAttribute('data-title')).toLowerCase();
+      var matchCat = (activeFilter === 'all') || (cat === activeFilter);
+      var matchKw = (!kw) || text.indexOf(kw) !== -1;
+      if(matchCat && matchKw){
+        item.classList.remove('hidden');
+        visible++;
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+    if(visible === 0){
+      resultNote.textContent = '没有找到匹配的中文文档，试试「连接池」「索引」「事务」等关键词。';
+    } else if(kw || activeFilter !== 'all'){
+      resultNote.textContent = '筛选结果：共 ' + visible + ' 条中文文档条目';
+    } else {
+      resultNote.textContent = '共 ' + visible + ' 条中文文档条目';
+    }
+  }
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var base = parseInt(countEl.getAttribute('data-base'), 10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        countEl.textContent = String(base);
+        btn.setAttribute('aria-label','点赞这条评价');
+      } else {
+        btn.classList.add('liked');
+        countEl.textContent = String(base + 1);
+        btn.setAttribute('aria-label','已点赞，再次点击取消');
+        showToast('感谢你的认可，评价热度 +1');
+      }
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+      } else {
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已收藏这条开发者评价');
+      }
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyLink');
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+  }
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可分享给同事');
+      }).catch(function(){
+        fallbackCopy(url);
+        showToast('页面链接已复制，可分享给同事');
+      });
+    } else {
+      fallbackCopy(url);
+      showToast('页面链接已复制，可分享给同事');
+    }
+  });
+
+  /* 投稿弹窗 */
+  var modal = document.getElementById('submitModal');
+  var openSubmit = document.getElementById('openSubmit');
+  var closeSubmit = document.getElementById('closeSubmit');
+  var submitForm = document.getElementById('submitForm');
+
+  function openModal(){
+    modal.classList.add('show');
+    var first = document.getElementById('subName');
+    if(first) setTimeout(function(){ first.focus(); }, 80);
+  }
+  function closeModal(){
+    modal.classList.remove('show');
+    if(openSubmit) openSubmit.focus();
+  }
+  openSubmit.addEventListener('click', openModal);
+  closeSubmit.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+  submitForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    closeModal();
+    submitForm.reset();
+    showToast('投稿已收到，感谢你为 javadb中文 贡献力量');
+  });
+})();
+</script>
+</body>
+</html>
