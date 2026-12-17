@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>亚洲一久久一久久一_亚洲一久久一久久一品牌官网_久久一亚洲系列</title>
+<meta name="description" content="亚洲一久久一久久一品牌官网，专注亚洲时令食材礼盒与四季茶饮，提供产地直供、节气食单与订阅方案。">
+<meta name="keywords" content="亚洲一久久一久久一,久久一亚洲系列,亚洲一久久礼盒,久久一品牌,亚洲好物">
+<meta name="theme-color" content="#16324f">
+<link rel="canonical" href="https://www.yizhoujiuyi.example/">
+<style>
+:root{
+  --brand:#16324f;
+  --brand-2:#1f6f6b;
+  --accent:#c8742e;
+  --ink:#12202c;
+  --ink-2:#456078;
+  --line:#d7e2ec;
+  --bg:#f4f8fb;
+  --card:#ffffff;
+  --soft:#e8f1f6;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(22,50,79,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;color:var(--brand);margin:0 0 .5em}
+h1{font-size:clamp(1.7rem,3.2vw,2.6rem)}
+h2{font-size:clamp(1.35rem,2.2vw,1.9rem)}
+h3{font-size:clamp(1.05rem,1.3vw,1.25rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,248,251,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-weight:800;font-size:1.15rem;letter-spacing:.02em;
+  color:var(--brand);display:flex;align-items:center;gap:.5rem;text-decoration:none;
+}
+.logo:hover{text-decoration:none}
+.logo .mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;letter-spacing:-.02em;
+}
+.menu-toggle{
+  margin-left:auto;background:var(--card);border:1px solid var(--line);
+  color:var(--brand);border-radius:10px;padding:.45rem .8rem;font-size:.95rem;
+  cursor:pointer;display:none;
+}
+.menu-toggle:hover{background:var(--soft)}
+nav.main{margin-left:auto}
+nav.main ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{
+  display:block;padding:.45rem .8rem;border-radius:9px;color:var(--ink-2);
+  font-size:.95rem;font-weight:600;transition:.2s;
+}
+nav.main a:hover,nav.main a.active{background:var(--brand);color:#fff;text-decoration:none}
+.mobile-nav{display:none}
+.mobile-nav ul{list-style:none;margin:.2rem 0 .8rem;padding:0;display:grid;gap:.25rem}
+.mobile-nav a{display:block;padding:.6rem .8rem;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--brand);font-weight:600}
+.mobile-nav a:hover{background:var(--soft);text-decoration:none}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1000px 420px at 88% -10%,rgba(31,111,107,.30),transparent 60%),
+    radial-gradient(760px 380px at 6% 110%,rgba(200,116,46,.22),transparent 60%),
+    linear-gradient(165deg,#16324f,#1b4364 55%,#1f6f6b);
+  color:#eaf3f9;padding:clamp(3rem,7vw,5.5rem) 0 clamp(2.5rem,5vw,4rem);
+}
+.hero-inner{display:grid;gap:2rem;grid-template-columns:1.05fr .95fr;align-items:center}
+.hero h1{color:#fff;margin-bottom:.35em}
+.hero .kicker{
+  display:inline-block;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;
+  background:rgba(234,243,249,.14);border:1px solid rgba(234,243,249,.32);
+  padding:.3rem .85rem;border-radius:999px;margin-bottom:1rem;color:#dceaf4;
+}
+.hero p.lead{color:#cfe0ee;font-size:clamp(1rem,1.25vw,1.12rem);margin-bottom:1.4rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.35rem;border-radius:12px;font-weight:700;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(200,116,46,.34)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(200,116,46,.44);text-decoration:none}
+.btn-ghost{background:rgba(234,243,249,.10);color:#eaf3f9;border-color:rgba(234,243,249,.45)}
+.btn-ghost:hover{background:rgba(234,243,249,.2);text-decoration:none}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(6,20,34,.45);border:1px solid rgba(234,243,249,.22)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-stats{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(234,243,249,.22)}
+.hero-stats div{min-width:96px}
+.hero-stats b{display:block;font-size:1.45rem;color:#fff;line-height:1.2}
+.hero-stats span{font-size:.82rem;color:#b9d0e0}
+
+/* sections */
+section{padding:clamp(2.6rem,5.5vw,4.4rem) 0}
+.sec-head{max-width:760px;margin-bottom:2rem}
+.sec-head .eyebrow{color:var(--brand-2);font-weight:700;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:.5rem}
+.sec-head p{color:var(--ink-2)}
+.alt{background:linear-gradient(180deg,#ffffff,#eef5f9)}
+
+/* cards grid */
+.grid{display:grid;gap:1.25rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bfd4e3}
+.card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--soft)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover .thumb img{transform:scale(1.05)}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0}
+.card-body p{color:var(--ink-2);margin:0;font-size:.94rem}
+.tag{
+  align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--brand-2);
+  background:var(--soft);border-radius:999px;padding:.18rem .65rem;letter-spacing:.04em;
+}
+.card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.6rem;flex-wrap:wrap}
+.mini{
+  background:var(--bg);border:1px solid var(--line);color:var(--ink-2);
+  border-radius:9px;padding:.36rem .7rem;font-size:.82rem;font-weight:600;cursor:pointer;transition:.18s;
+}
+.mini:hover{background:var(--soft);color:var(--brand);border-color:#bcd3e3}
+.mini.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.mini.on.like{background:var(--accent);border-color:var(--accent)}
+
+/* filter */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.filters button{
+  background:var(--card);border:1px solid var(--line);color:var(--ink-2);
+  padding:.45rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;transition:.18s;
+}
+.filters button:hover{background:var(--soft);color:var(--brand)}
+.filters button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-row{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.search-row input{
+  flex:1;min-width:220px;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);font-size:.95rem;color:var(--ink);
+}
+.search-row input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(31,111,107,.18)}
+.empty-tip{color:var(--ink-2);background:var(--soft);border-radius:12px;padding:1rem 1.2rem;display:none}
+
+/* about split */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center}
+.split figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.split figure img{aspect-ratio:5/4;object-fit:cover;width:100%}
+.list-check{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.list-check li{position:relative;padding-left:1.8rem;color:var(--ink-2)}
+.list-check li::before{
+  content:"";position:absolute;left:0;top:.55em;width:.7rem;height:.7rem;border-radius:50%;
+  background:linear-gradient(140deg,var(--brand-2),var(--brand));
+}
+.quote{
+  background:var(--soft);border-left:4px solid var(--brand-2);border-radius:0 12px 12px 0;
+  padding:1rem 1.2rem;color:var(--brand);font-weight:600;
+}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;counter-reset:s}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  position:relative;transition:.22s;
+}
+.step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-size:1.5rem;font-weight:800;color:#c9dbe8;display:block;margin-bottom:.3rem;
+}
+.step h3{margin-bottom:.35rem}
+.step p{color:var(--ink-2);font-size:.92rem;margin:0}
+
+/* faq */
+.faq{max-width:900px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:1rem;
+  font-weight:700;color:var(--brand);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--soft)}
+.faq-q .ico{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:.9rem;transition:.2s}
+.faq-item.open .faq-q .ico{background:var(--brand);color:#fff;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem}
+.faq-a p{color:var(--ink-2);margin:0;font-size:.94rem}
+
+/* subscribe / cta */
+.cta{
+  background:linear-gradient(135deg,#16324f,#1f6f6b);
+  color:#eaf3f9;border-radius:22px;padding:clamp(1.8rem,4vw,3rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;
+}
+.cta h2{color:#fff}
+.cta p{color:#cfe0ee}
+.cta form{display:flex;gap:.6rem;flex-wrap:wrap}
+.cta input{
+  flex:1;min-width:180px;padding:.7rem .95rem;border-radius:12px;border:1px solid rgba(234,243,249,.4);
+  background:rgba(255,255,255,.1);color:#fff;font-size:.95rem;
+}
+.cta input::placeholder{color:#b8cddd}
+.cta input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,116,46,.28)}
+.form-msg{font-size:.86rem;color:#ffd9b3;margin-top:.6rem;min-height:1.2em}
+
+/* footer */
+footer.site{background:#12304a;color:#b8cddd;padding:2.6rem 0 1.4rem;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h3{color:#eaf3f9;font-size:1rem;margin-bottom:.7rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+footer.site a{color:#b8cddd;font-size:.92rem}
+footer.site a:hover{color:#fff}
+.foot-bottom{
+  margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(184,205,221,.24);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#8fa9bd;
+}
+
+/* toast & back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:var(--brand);color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;font-weight:600;
+  box-shadow:0 14px 34px rgba(10,30,50,.34);opacity:0;pointer-events:none;transition:.28s;z-index:90;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:80;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.05rem;
+  box-shadow:0 10px 24px rgba(18,48,74,.34);opacity:0;pointer-events:none;transition:.28s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2)}
+
+/* media */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  nav.main{display:none}
+  .menu-toggle{display:block}
+  .mobile-nav.open{display:block}
+  .hero-inner,.split,.cta{grid-template-columns:1fr}
+  .hero{padding-top:2.2rem}
+}
+@media (max-width:600px){
+  .g3,.g4,.g2,.steps{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1rem}
+  .cta{padding:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"亚洲一久久一久久一",
+  "alternateName":"亚洲一久久一久久一品牌官网",
+  "url":"https://www.yizhoujiuyi.example/",
+  "description":"亚洲一久久一久久一品牌官网，专注亚洲时令食材礼盒与四季茶饮，提供产地直供、节气食单与订阅方案。",
+  "foundingDate":"2016",
+  "areaServed":"亚洲",
+  "slogan":"把一季的好物，久久留在餐桌",
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "contactType":"客户服务",
+    "telephone":"+86-400-000-8181",
+    "availableLanguage":["zh-CN"],
+    "areaServed":"CN"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="nav-bar">
+      <a class="logo" href="#top"><span class="mark">久</span>亚洲一久久一久久一</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav">☰ 导航</button>
+      <nav class="main" aria-label="主导航">
+        <ul>
+          <li><a href="#brand" class="active">品牌缘起</a></li>
+          <li><a href="#series">时间系列</a></li>
+          <li><a href="#craft">品控工艺</a></li>
+          <li><a href="#story">风土故事</a></li>
+          <li><a href="#plan">订阅方案</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <ul>
+        <li><a href="#brand">品牌缘起</a></li>
+        <li><a href="#series">时间系列</a></li>
+        <li><a href="#craft">品控工艺</a></li>
+        <li><a href="#story">风土故事</a></li>
+        <li><a href="#plan">订阅方案</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="kicker">亚洲时令品牌 · 2016 年至今</span>
+      <h1>亚洲一久久一久久一 · 把一季的好物，久久留在餐桌</h1>
+      <p class="lead">亚洲一久久一久久一是一个从亚洲各地风土出发的时令食材与茶饮品牌。我们只在作物最好的窗口期采收，用短期直供的方式，让「久等一次、久藏一味」回到日常饮食里。每一份礼盒背后，都有一张写着产区、采收日期与烘焙批次的时间卡。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#series">浏览时间系列</a>
+        <a class="btn btn-ghost" href="#plan">查看订阅方案</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>28</b><span>合作产地区域</span></div>
+        <div><b>4</b><span>季节限定批次</span></div>
+        <div><b>96小时</b><span>产地上架周期</span></div>
+        <div><b>12万+</b><span>家庭订阅用户</span></div>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=1200&q=70" alt="亚洲一久久一久久一品牌的时令食材礼盒与茶饮摆放在木质餐桌上" loading="eager" width="1200" height="900">
+    </figure>
+  </div>
+</section>
+
+<section id="brand">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Brand Origin</span>
+      <h2>亚洲一久久一久久一的品牌缘起</h2>
+      <p>名字来自一句朴素的承诺：好味道值得被等一等，也值得被久久记住。三个数字与两个「久」的叠合，是品牌对「时间即原料」的理解。</p>
+    </div>
+    <div class="split">
+      <div>
+        <p>2016 年，亚洲一久久一久久一的选品团队从一间小小的烘焙工作室起步。我们跑遍了亚洲的茶叶产区、菌菇山场与谷物种植带，反复记录每一批作物的采收窗口和风味变化。几年下来，团队逐渐相信：比起追求一年四季都一样的口味，不如诚实面对季节本身的差异。</p>
+        <p>于是品牌形成了自己的做法——每个季节只做四个批次，每批次限量，只在风味最好的时段采收与加工。这样做的代价是产量低、成本高，但用户吃到的每一口，都能说清楚它来自哪片山、哪位农人、哪一个清晨。</p>
+        <ul class="list-check">
+          <li>以季节为单位组织产品，而非以全年供应为目标。</li>
+          <li>每份产品附带时间卡，标注产区、采收日与加工批次。</li>
+          <li>与产地合作以年为单位签约，稳定采购价与农人收益。</li>
+          <li>所有礼盒包装可回收再利用，减少一次性耗材。</li>
+        </ul>
+        <p class="quote" style="margin-top:1.2rem">“一份好物的价值，不只在入口那一刻，也在它被等待与被理解的过程里。”</p>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1000&q=70" alt="亚洲一久久一久久一团队在产地记录茶叶采收与风味变化" loading="lazy" width="1000" height="800">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="series" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Seasonal Series</span>
+      <h2>时间系列：四个季节，四张风味地图</h2>
+      <p>亚洲一久久一久久一的时间系列按节气划分，每一季围绕一种主风味展开。你可以用下方筛选与搜索快速找到想尝试的系列，也可为喜欢的系列点赞与收藏。</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="系列筛选">
+      <button class="active" data-filter="all">全部</button>
+      <button data-filter="茶">茶饮批次</button>
+      <button data-filter="谷">谷物杂粮</button>
+      <button data-filter="礼">节气礼盒</button>
+    </div>
+    <div class="search-row">
+      <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索系列</label>
+      <input id="searchInput" type="search" placeholder="搜索系列名称或风味关键词，例如「焙火」「菌菇」">
+    </div>
+    <div class="grid g3" id="seriesGrid">
+      <article class="card" data-cat="礼">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=800&q=70" alt="亚洲一久久一久久一立春节气礼盒中的新茶、谷物与手写时间卡" loading="lazy" width="800" height="500"></div>
+        <div class="card-body">
+          <span class="tag">节气礼盒</span>
+          <h3>立春 · 新芽礼盒</h3>
+          <p>春光最好的两周采收的嫩芽茶与早春稻米，搭配一张手写时间卡，适合作为开年赠礼。</p>
+          <div class="card-actions">
+            <button class="mini like" data-likes="126">♡ 点赞 126</button>
+            <button class="mini fav">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="茶">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=800&q=70" alt="亚洲一久久一久久一抹茶批次在陶杯中的热气与色泽" loading="lazy" width="800" height="500"></div>
+        <div class="card-body">
+          <span class="tag">茶饮批次</span>
+          <h3>谷雨 · 慢焙乌龙</h3>
+          <p>低温慢焙七十二小时的乌龙，火候克制，尾韵带一丝坚果与蜜香，冷泡热泡皆宜。</p>
+          <div class="card-actions">
+            <button class="mini like" data-likes="98">♡ 点赞 98</button>
+            <button class="mini fav">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="谷">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=70" alt="亚洲一久久一久久一小满谷物杂粮系列的稻米与豆类" loading="lazy" width="800" height="500"></div>
+        <div class="card-body">
+          <span class="tag">谷物杂粮</span>
+          <h3>小满 · 三谷拼配</h3>
+          <p>三种小产区谷物按口感比例拼配，米香与豆香层次分明，适合一锅煮出稳定的家常饭。</p>
+          <div class="card-actions">
+            <button class="mini like" data-likes="74">♡ 点赞 74</button>
+            <button class="mini fav">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="礼">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1497534446932-c925b458314e?auto=format&fit=crop&w=800&q=70" alt="亚洲一久久一久久一夏至礼盒在山场背景前的完整包装" loading="lazy" width="800" height="500"></div>
+        <div class="card-body">
+          <span class="tag">节气礼盒</span>
+          <h3>夏至 · 山场礼盒</h3>
+          <p>来自高海拔山场的菌菇干与乌龙茶，附一张产区地图，让收礼的人读懂这座山的脾气。</p>
+          <div class="card-actions">
+            <button class="mini like" data-likes="143">♡ 点赞 143</button>
+            <button class="mini fav">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="谷">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=70" alt="亚洲一久久一久久一秋季稻谷与香辛料的干燥场景" loading="lazy" width="800" height="500"></div>
+        <div class="card-body">
+          <span class="tag">谷物杂粮</span>
+          <h3>秋分 · 稻香批次</h3>
+          <p>秋分前后收割的单一产区稻米，粒型饱满，蒸煮后回甘明显，是全年最受欢迎的批次。</p>
+          <div class="card-actions">
+            <button class="mini like" data-likes="211">♡ 点赞 211</button>
+            <button class="mini fav">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card" data-cat="茶">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?auto=format&fit=crop&w=800&q=70" alt="亚洲一久久一久久一霜降红茶在透明玻璃壶中冲泡" loading="lazy" width="800" height="500"></div>
+        <div class="card-body">
+          <span class="tag">茶饮批次</span>
+          <h3>霜降 · 蜜香红茶</h3>
+          <p>昼夜温差带来的天然蜜香，发酵程度偏轻，汤色明亮，适合搭配早餐或午后甜点。</p>
+          <div class="card-actions">
+            <button class="mini like" data-likes="88">♡ 点赞 88</button>
+            <button class="mini fav">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="empty-tip" id="emptyTip">没有找到匹配的系列。试试「茶」「谷物」或「礼盒」等关键词，或清空搜索框查看全部批次。</p>
+  </div>
+</section>
+
+<section id="craft">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Quality & Craft</span>
+      <h2>品控工艺：从产地到餐桌的四道关</h2>
+      <p>亚洲一久久一久久一不追求复杂的加工，而把力气花在尽量减少干预上。四道关口决定了每一批次能否进入产品线。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>产地取样</h3>
+        <p>每季提前一个月进入产区取样，记录土壤、海拔、雨水与温差，形成当季风味档案，作为采购判断的基础。</p>
+      </div>
+      <div class="step">
+        <h3>窗口采收</h3>
+        <p>只在风味最佳的七到十四天窗口内采收，宁可减少产量，也不做提前或延后的妥协，保证批次一致性。</p>
+      </div>
+      <div class="step">
+        <h3>轻加工</h3>
+        <p>以低温干燥、慢焙与自然发酵为主，尽量保留原料本身的层次，减少香精、增味剂与过度烘焙的使用。</p>
+      </div>
+      <div class="step">
+        <h3>批次留样</h3>
+        <p>每一批留样三年，随货附时间卡。用户可凭批次号查询采收日期、加工方式与农人信息，追溯完整透明。</p>
+      </div>
+    </div>
+    <div class="grid g4" style="margin-top:1.6rem">
+      <div class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=70" alt="亚洲一久久一久久一产地取样时的谷物与农人手部特写" loading="lazy" width="700" height="440"></div><div class="card-body"><h3>可追溯</h3><p>批次号可查产地、采收与加工记录。</p></div></div>
+      <div class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=700&q=70" alt="亚洲一久久一久久一轻加工车间中的低温干燥设备" loading="lazy" width="700" height="440"></div><div class="card-body"><h3>轻干预</h3><p>低温干燥与慢焙，减少加工程序。</p></div></div>
+      <div class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=70" alt="亚洲一久久一久久一包装台上的可回收礼盒与时间卡" loading="lazy" width="700" height="440"></div><div class="card-body"><h3>可回收</h3><p>礼盒结构可二次利用，减少耗材。</p></div></div>
+      <div class="card"><div class="thumb"><img src="https://images.unsplash.com/photo-1516714435131-44d6b64dc6a2?auto=format&fit=crop&w=700&q=70" alt="亚洲一久久一久久一用户在家中冲泡批次茶饮的日常场景" loading="lazy" width="700" height="440"></div><div class="card-body"><h3>家常化</h3><p>围绕日常餐桌设计，不做玄学话术。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Field Stories</span>
+      <h2>风土故事：亚洲一久久一久久一合作的农人与山场</h2>
+      <p>品牌的每一批次都对应一个具体的人与一片具体的土地。以下是我们长期合作的部分产区记录，内容按年度整理。</p>
+    </div>
+    <div class="grid g2">
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=900&q=70" alt="亚洲一久久一久久一合作茶山清晨的雾气与采摘中的茶农" loading="lazy" width="900" height="560"></div>
+        <div class="card-body">
+          <span class="tag">茶山记录</span>
+          <h3>海拔 1400 米的清晨六点</h3>
+          <p>山场昼夜温差接近十四度，茶叶生长缓慢，香气积累却更集中。我们与当地合作社的约定是：只采一心二叶，不抢早，不催芽。2026 年春茶的采收窗口只有十一天，比往年少三天，但这一批的蜜香与回甘被选品团队评价为近五年最好。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=70" alt="亚洲一久久一久久一合作稻作区秋收时节的稻田全景" loading="lazy" width="900" height="560"></div>
+        <div class="card-body">
+          <span class="tag">稻田记录</span>
+          <h3>一季只种一次的慢稻田</h3>
+          <p>合作稻田坚持一年一季，冬季休耕，让土壤恢复。稻米在秋分前后收割，粒型饱满，蒸煮后有淡淡回甘。由于不追求双季产量，这片稻田的成本高出常规做法约三成，但稳定的口感让它在 Asia 各城市的家庭订阅用户中长期排在复购率第一位。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=70" alt="亚洲一久久一久久一合作菌菇山场的椴木与干燥菌菇" loading="lazy" width="900" height="560"></div>
+        <div class="card-body">
+          <span class="tag">山场记录</span>
+          <h3>椴木上的慢生长菌菇</h3>
+          <p>菌菇采用椴木自然生长，周期比袋栽长两倍。采收后以低温风干锁住香气，泡发时汤色清亮、香气浓厚。我们与山场约定按年定价，让农人可以安心等待菌菇长到最佳状态，而不用为了赶早市提前采摘。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=900&q=70" alt="亚洲一久久一久久一城市门店中用户书写节气食单的场景" loading="lazy" width="900" height="560"></div>
+        <div class="card-body">
+          <span class="tag">城市记录</span>
+          <h3>节气食单的社区实验</h3>
+          <p>2026 年，亚洲一久久一久久一在六座城市发起「节气食单」社区计划，每月邀请用户用当季批次组合一桌家常菜。收到的三百余份食单中，有不少被整理进订阅盒内的配餐建议卡，成为品牌与家庭之间真实的连接。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Subscription</span>
+      <h2>订阅方案：按季节送达，不用一次买满一年</h2>
+      <p>亚洲一久久一久久一的订阅按季节配送，每季一个批次，可以随时暂停或更换。所有方案均含时间卡、批次查询与配餐建议。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <div class="card-body">
+          <span class="tag">轻尝</span>
+          <h3>单季尝鲜</h3>
+          <p>每季一份当季主批次，适合第一次接触亚洲一久久一久久一的用户。含时间卡与简明图解，可随时取消下一季。</p>
+          <p style="font-weight:800;color:var(--brand);font-size:1.2rem;margin-top:.4rem">¥128 / 季</p>
+          <div class="card-actions">
+            <button class="mini like" data-likes="56">♡ 点赞 56</button>
+            <button class="mini fav">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <span class="tag">推荐</span>
+          <h3>四季常驻</h3>
+          <p>每季两份批次，涵盖茶饮与谷物，附配餐建议与节气食单。多数家庭用户的选择，支持调整口味偏好。</p>
+          <p style="font-weight:800;color:var(--brand);font-size:1.2rem;margin-top:.4rem">¥268 / 季</p>
+          <div class="card-actions">
+            <button class="mini like" data-likes="187">♡ 点赞 187</button>
+            <button class="mini fav">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <span class="tag">礼赠</span>
+          <h3>久礼礼盒</h3>
+          <p>四份当季批次组合装，可定制手写时间卡与贺词，可选统一寄送或分地址配送，适合节日与客户赠礼。</p>
+          <p style="font-weight:800;color:var(--brand);font-size:1.2rem;margin-top:.4rem">¥520 / 套</p>
+          <div class="card-actions">
+            <button class="mini like" data-likes="64">♡ 点赞 64</button>
+            <button class="mini fav">☆ 收藏</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="cta" style="margin-top:2rem">
+      <div>
+        <h2>订阅节气提醒，不错过每一批窗口期</h2>
+        <p>留下邮箱，我们会在每个批次开放采收与上架前一周发出提醒，附当季风味档案与配餐灵感。不会频繁打扰。</p>
+      </div>
+      <div>
+        <form id="subForm" novalidate>
+          <label for="email" style="position:absolute;left:-9999px">邮箱地址</label>
+          <input id="email" type="email" placeholder="你的邮箱地址" required>
+          <button class="btn btn-primary" type="submit">订阅提醒</button>
+        </form>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap faq">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>常见问答</h2>
+      <p>关于亚洲一久久一久久一的批次、配送与订阅，这里集中回答用户最常提出的问题。</p>
+    </div>
+    <div class="faq-item open">
+      <button class="faq-q" aria-expanded="true">亚洲一久久一久久一的批次为什么每季不一样？<span class="ico">+</span></button>
+      <div class="faq-a"><p>因为每个批次都对应具体产区的当季采收，气候、雨水与温差每年都在变化，风味自然会有差异。我们认为这种差异是真实的，所以不做跨季拼配去「统一口味」，而是把每季的特点写进时间卡。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">时间卡上的批次号可以查到什么？<span class="ico">+</span></button>
+      <div class="faq-a"><p>可以查到产区位置、采收日期、加工方式、农人合作社信息与留样编号。所有批次留样三年，便于复购时比对风味差异。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">订阅可以随时暂停或取消吗？<span class="ico">+</span></button>
+      <div class="faq-a"><p>可以。每季配送前七天会发送确认提醒，你可以选择跳过本季、调整数量或直接取消下一季，无需额外操作。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">礼盒包装能否回收或二次使用？<span class="ico">+</span></button>
+      <div class="faq-a"><p>礼盒采用可回收纸材与再生纤维内衬，结构按收纳盒设计，取出内容物后可继续使用。部分地区支持上门回收，具体以配送说明为准。</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" aria-expanded="false">如何获得节气食单与配餐建议？<span class="ico">+</span></button>
+      <div class="faq-a"><p>订阅用户每季随箱收到纸质食单，也可在品牌官网的会员页面查看电子版。社区计划中的用户投稿食单会定期整理成合集发布。</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>亚洲一久久一久久一</h3>
+        <p style="font-size:.92rem;margin:0;max-width:32ch">以季节为单位组织产品的亚洲时令食材与茶饮品牌。只在风味最好的窗口期采收，诚实呈现每一片风土的差异。</p>
+      </div>
+      <div>
+        <h3>品牌内容</h3>
+        <ul>
+          <li><a href="#brand">品牌缘起</a></li>
+          <li><a href="#series">时间系列</a></li>
+          <li><a href="#craft">品控工艺</a></li>
+          <li><a href="#story">风土故事</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务</h3>
+        <ul>
+          <li><a href="#plan">订阅方案</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#series">批次查询</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul>
+          <li>客服热线：400-000-8181</li>
+          <li>邮箱：hello@yizhoujiuyi.example</li>
+          <li>工作时间：周一至周日 9:00–20:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 亚洲一久久一久久一 · 保留所有权利</span>
+      <span>久久一亚洲系列 · 产地直供 · 节气食单</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var menuToggle=document.getElementById('menuToggle');
+  var mobileNav=document.getElementById('mobileNav');
+  menuToggle.addEventListener('click',function(){
+    var open=mobileNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mobileNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      mobileNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2400);
+  }
+
+  /* 点赞与收藏 */
+  document.addEventListener('click',function(e){
+    var likeBtn=e.target.closest('.mini.like');
+    if(likeBtn){
+      var base=parseInt(likeBtn.getAttribute('data-likes'),10)||0;
+      if(likeBtn.classList.contains('on')){
+        likeBtn.classList.remove('on');
+        likeBtn.textContent='♡ 点赞 '+base;
+        showToast('已取消点赞');
+      }else{
+        likeBtn.classList.add('on');
+        likeBtn.textContent='♥ 已赞 '+(base+1);
+        showToast('感谢点赞，已记录你的偏好');
+      }
+      return;
+    }
+    var favBtn=e.target.closest('.mini.fav');
+    if(favBtn){
+      var on=favBtn.classList.toggle('on');
+      favBtn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏，可在会员页查看':'已取消收藏');
+    }
+  });
+
+  /* 系列筛选 + 搜索 */
+  var filters=document.getElementById('filters');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#seriesGrid .card'));
+  var searchInput=document.getElementById('searchInput');
+  var emptyTip=document.getElementById('emptyTip');
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var cat=card.getAttribute('data-cat');
+      var text=card.textContent.toLowerCase();
+      var matchCat=(currentFilter==='all'||cat===currentFilter);
+      var matchKw=(!kw||text.indexOf(kw)>-1);
+      var show=matchCat&&matchKw;
+      card.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display=visible===0?'block':'none';
+  }
+  filters.addEventListener('click',function(e){
+    var btn=e.target.closest('button');
+    if(!btn)return;
+    Array.prototype.forEach.call(filters.querySelectorAll('button'),function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    currentFilter=btn.getAttribute('data-filter');
+    applyFilter();
+  });
+  searchInput.addEventListener('input',function(){
+    applyFilter();
+  });
+
+  /* FAQ 折叠 */
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'),function(q){
+    q.addEventListener('click',function(){
+      var item=q.closest('.faq-item');
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 订阅表单 */
+  var subForm=document.getElementById('subForm');
+  var formMsg=document.getElementById('formMsg');
+  var emailInput=document.getElementById('email');
+  subForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var val=emailInput.value.trim();
+    var ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if(!ok){
+      formMsg.textContent='请输入有效的邮箱地址，例如 name@example.com';
+      emailInput.focus();
+      return;
+    }
+    formMsg.textContent='订阅成功，下一批窗口期开放前一周我们会提醒你。';
+    emailInput.value='';
+    showToast('已订阅节气提醒');
+  });
+
+  /* 滚动导航高亮 + 回到顶部 */
+  var sections=Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('nav.main a'));
+  var toTop=document.getElementById('toTop');
+
+  function onScroll(){
+    var y=window.scrollY||window.pageYOffset;
+    toTop.classList.toggle('show',y>520);
+    var activeId=sections.length?sections[0].id:'';
+    sections.forEach(function(s){
+      if(y+140>=s.offsetTop) activeId=s.id;
+    });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active',a.getAttribute('href')==='#'+activeId);
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
